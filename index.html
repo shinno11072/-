@@ -22,9 +22,13 @@
   --muted:#9aa0c9;
   --gold:#ffd166;
   --gold2:#ffa62b;
+  --brass:#c9962f;
   --hot:#ff4d79;
   --cool:#38e0d0;
-  --ih:76px;
+  --cab1:#5d1526;
+  --cab2:#2c0a15;
+  --ih:92px;
+  --colw:78px;
   --radius:18px;
 }
 *{box-sizing:border-box}
@@ -87,8 +91,7 @@ body{
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips button{
   background:#232647;border:1px solid var(--line);color:var(--ink);
-  border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;
-  cursor:pointer;
+  border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;
 }
 .chips button:active{transform:scale(.95)}
 .chips .ghost{background:transparent;color:var(--muted)}
@@ -117,10 +120,7 @@ body{
   background:none;border:0;color:var(--ink);font:inherit;font-weight:700;
   padding:2px 4px 2px 10px;cursor:pointer;border-radius:999px;
 }
-.mchip .bdg{
-  font-size:10.5px;font-weight:800;letter-spacing:.02em;
-  padding:2px 6px;border-radius:99px;
-}
+.mchip .bdg{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 6px;border-radius:99px}
 .mchip .bdg.w{background:#4a3a12;color:var(--gold)}
 .mchip .bdg.ex{background:#14343a;color:var(--cool)}
 .mchip .x{
@@ -131,16 +131,12 @@ body{
 
 /* --- level --- */
 .range-wrap{padding:0 2px}
-input[type=range]{
-  -webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;
-}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{
-  height:8px;border-radius:99px;
-  background:linear-gradient(90deg,var(--hot),var(--gold),var(--cool));
+  height:8px;border-radius:99px;background:linear-gradient(90deg,var(--hot),var(--gold),var(--cool));
 }
 input[type=range]::-moz-range-track{
-  height:8px;border-radius:99px;
-  background:linear-gradient(90deg,var(--hot),var(--gold),var(--cool));
+  height:8px;border-radius:99px;background:linear-gradient(90deg,var(--hot),var(--gold),var(--cool));
 }
 input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;width:28px;height:28px;border-radius:50%;
@@ -158,13 +154,11 @@ input[type=range]::-moz-range-thumb{
   border-radius:12px;padding:12px 14px;
 }
 .level-info strong{display:block;font-size:16px;margin-bottom:3px}
-.level-info span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.level-info span{font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* --- options --- */
 details.adv{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
-details.adv summary{
-  cursor:pointer;font-size:13px;color:var(--muted);font-weight:600;list-style:none;
-}
+details.adv summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600;list-style:none}
 details.adv summary::-webkit-details-marker{display:none}
 details.adv summary::before{content:"▸ ";transition:.2s}
 details.adv[open] summary::before{content:"▾ "}
@@ -173,9 +167,7 @@ details.adv[open] summary::before{content:"▾ "}
 .opt .t{font-size:14px;font-weight:600}
 .opt .d{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
 .seg{display:flex;background:#0e1020;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:0 0 auto}
-.seg button{
-  background:none;border:0;color:var(--muted);padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer;
-}
+.seg button{background:none;border:0;color:var(--muted);padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer}
 .seg button.on{background:var(--gold);color:#2a1c00}
 .sw{
   position:relative;width:50px;height:30px;border-radius:99px;background:#33375f;border:0;
@@ -194,63 +186,154 @@ details.adv[open] summary::before{content:"▾ "}
 }
 .field input::placeholder{color:#4a4e7a}
 
+/* --- 記号の凡例 --- */
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:7px;margin-top:12px}
+.legend div{
+  display:flex;align-items:center;gap:7px;background:var(--card2);
+  border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:11.5px;
+}
+.legend .e{font-size:17px;line-height:1}
+.legend .n{font-weight:700;color:var(--ink)}
+.legend .m{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+
 /* --- spin --- */
 .spin{
   width:100%;border:0;border-radius:20px;padding:20px;
-  font-size:22px;font-weight:900;letter-spacing:.14em;
-  color:#3a1500;cursor:pointer;
+  font-size:22px;font-weight:900;letter-spacing:.14em;color:#3a1500;cursor:pointer;
   background:linear-gradient(180deg,#ffe08a,var(--gold) 40%,var(--gold2));
   box-shadow:0 8px 0 #b4700f,0 14px 30px rgba(255,166,43,.35);
-  margin-bottom:16px;
-  transition:transform .06s,box-shadow .06s;
+  margin-bottom:16px;transition:transform .06s,box-shadow .06s;
 }
 .spin:active{transform:translateY(6px);box-shadow:0 2px 0 #b4700f,0 6px 16px rgba(255,166,43,.3)}
 .spin:disabled{background:#3a3d63;color:#7b80ad;box-shadow:none;cursor:default;transform:none}
 
-/* --- slot --- */
-.slot{
-  padding:14px;
-  background:linear-gradient(180deg,#2b1d4d,#1a1230);
-  border:1px solid #4a3a7a;
+/* ==================== 筐体 ==================== */
+.cabinet{
+  margin-bottom:14px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,var(--cab1),var(--cab2) 60%,#1a0610);
+  border:1px solid #7a2a3c;
+  box-shadow:0 14px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
 }
-.reels{
-  display:flex;gap:8px;
-  background:#07080f;border-radius:14px;padding:8px;
-  border:2px solid #000;
-  box-shadow:inset 0 6px 18px rgba(0,0,0,.9);
-  position:relative;overflow:hidden;
+/* マーキー（上部の看板） */
+.marquee{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  background:linear-gradient(180deg,#7d1c33,#4b1122);
+  border-bottom:2px solid var(--brass);
 }
-.reels::before,.reels::after{
-  content:"";position:absolute;left:0;right:0;height:26px;pointer-events:none;z-index:3;
+.marquee h2{
+  margin:0;flex:1;text-align:center;font-size:13px;letter-spacing:.34em;font-weight:900;
+  color:#ffe9b0;text-shadow:0 0 12px rgba(255,209,102,.75),0 1px 0 #5a1020;
 }
-.reels::before{top:8px;background:linear-gradient(180deg,#07080f,transparent)}
-.reels::after{bottom:8px;background:linear-gradient(0deg,#07080f,transparent)}
-.reel{
-  height:var(--ih);overflow:hidden;border-radius:9px;
-  background:linear-gradient(180deg,#fdfbf3,#e6e2d2);
-  position:relative;
+.bulbs{display:flex;gap:5px}
+.bulbs i{
+  width:7px;height:7px;border-radius:50%;display:block;
+  background:radial-gradient(circle at 35% 35%,#fff6d8,var(--gold) 60%,#8a5a10);
+  box-shadow:0 0 7px rgba(255,209,102,.9);animation:bulb 1.3s infinite;
 }
-.reel.sym{flex:0 0 56px}
-.reel.name{flex:1;min-width:0}
+.bulbs i:nth-child(2){animation-delay:.22s}
+.bulbs i:nth-child(3){animation-delay:.44s}
+@keyframes bulb{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* 機械部：リール窓＋レバー */
+.machine{display:flex;align-items:stretch;gap:10px;padding:14px 12px 12px}
+.screen{
+  flex:1;min-width:0;position:relative;
+  background:linear-gradient(180deg,#120a10,#070509);
+  border:2px solid var(--brass);border-radius:14px;padding:10px 8px 9px;
+  box-shadow:inset 0 3px 14px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6);
+}
+.track{
+  display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+}
+.track::-webkit-scrollbar{display:none}
+.track.fits{justify-content:center}
+.col{flex:0 0 var(--colw);width:var(--colw);scroll-snap-align:center}
+
+/* 名前プレート */
+.plate{
+  background:linear-gradient(180deg,#e8dcc0,#b9a882);
+  border:1px solid #8a7748;border-radius:6px 6px 3px 3px;
+  color:#2a2113;font-weight:800;font-size:var(--platef,12px);text-align:center;
+  padding:4px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+.plate.ex{background:linear-gradient(180deg,#c8d6d4,#93a8a6);border-color:#5e7472}
+
+/* リール窓 */
+.reelwin{
+  height:var(--ih);margin-top:5px;position:relative;overflow:hidden;border-radius:5px;
+  background:linear-gradient(180deg,#fffdf6 0%,#efeadc 45%,#d8d2c2 55%,#fffdf6 100%);
+  box-shadow:inset 0 0 0 1px #6b5c3a, inset 0 10px 14px -8px rgba(0,0,0,.55),
+             inset 0 -10px 14px -8px rgba(0,0,0,.55);
+}
+.reelwin::before{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%);
+}
+.reelwin::after{
+  content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;z-index:4;
+  background:linear-gradient(90deg,transparent,#e03a5c 18%,#ff5c7d 50%,#e03a5c 82%,transparent);
+  transform:translateY(-1px);opacity:.85;pointer-events:none;
+}
 .strip{will-change:transform}
-.item{
-  height:var(--ih);display:grid;place-items:center;
-  color:#1a1730;font-weight:800;padding:0 6px;
+.sym{height:var(--ih);display:grid;place-items:center;font-size:var(--symf,38px);line-height:1}
+.spinning .strip{filter:blur(1.1px)}
+
+/* 窓の下の表示 */
+.pct{
+  margin-top:6px;text-align:center;font-size:var(--pctf,13px);font-weight:900;
+  font-variant-numeric:tabular-nums;color:#8d8397;letter-spacing:0;
 }
-.reel.sym .item{font-size:30px}
-.reel.name .item{
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  max-width:100%;letter-spacing:.02em;font-size:26px;
+.pct.up{color:#ff7d99;text-shadow:0 0 10px rgba(255,77,121,.5)}
+.pct.dn{color:#5ff0e0;text-shadow:0 0 10px rgba(56,224,208,.45)}
+.amt{
+  text-align:center;font-size:var(--amtf,12px);font-weight:700;font-variant-numeric:tabular-nums;
+  color:#d8cfa8;margin-top:1px;white-space:nowrap;
 }
-.reels[data-n="2"] .reel.name .item{font-size:20px}
-.reels[data-n="3"] .reel.name .item{font-size:16px}
-.reels.spinning .strip{filter:blur(1px)}
-.payline{
-  position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,77,121,.5);
-  transform:translateY(-1px);z-index:2;pointer-events:none;
+
+/* レバー */
+.lever{
+  flex:0 0 34px;background:none;border:0;padding:0;cursor:pointer;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
 }
-.slot-cap{
-  text-align:center;font-size:11px;color:#b6a9e0;letter-spacing:.2em;margin-top:10px;
+.lever .base{
+  position:absolute;bottom:0;width:26px;height:30px;border-radius:5px;
+  background:linear-gradient(180deg,#8d8f9c,#3c3e4b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(0,0,0,.6);
+}
+.lever .arm{
+  position:absolute;top:6px;bottom:22px;width:7px;border-radius:4px;
+  background:linear-gradient(90deg,#6b6d7a,#d6d8e2 45%,#5a5c68);
+  transform-origin:50% 100%;transition:transform .18s cubic-bezier(.3,1.5,.5,1);
+}
+.lever .knob{
+  position:absolute;top:0;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ff9aad,#e01f42 55%,#7d0a1e);
+  box-shadow:0 3px 10px rgba(0,0,0,.6),inset 0 -3px 6px rgba(0,0,0,.35);
+  transition:transform .18s cubic-bezier(.3,1.5,.5,1);
+}
+.lever.pull .knob{transform:translateY(34px) scale(.94)}
+.lever.pull .arm{transform:scaleY(.5)}
+.lever:disabled{opacity:.45;cursor:default}
+
+/* 下部パネル（デジタル表示） */
+.panel{
+  display:flex;align-items:center;gap:10px;margin:0 12px 12px;
+  background:#08070c;border:1px solid #46202c;border-radius:10px;padding:9px 12px;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.9);
+}
+.panel .pl{font-size:9.5px;letter-spacing:.22em;color:#7a5f68}
+.panel .pv{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;
+  color:#ffcf5c;text-shadow:0 0 10px rgba(255,180,40,.65);
+}
+.panel .sep{flex:1}
+.panel .pv.small{font-size:12px;color:#7ef0dd;text-shadow:0 0 10px rgba(56,224,208,.5)}
+.cabcap{
+  text-align:center;font-size:10px;letter-spacing:.24em;color:#b1808e;
+  padding:0 0 12px;text-transform:uppercase;
 }
 
 /* --- result --- */
@@ -263,12 +346,13 @@ details.adv[open] summary::before{content:"▾ "}
 .win .a{font-size:15px;color:var(--ink)}
 .win .a b{font-size:22px}
 .rows{display:flex;flex-direction:column;gap:2px}
-.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px}
+.row{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:11px}
 .row:nth-child(odd){background:#ffffff08}
 .row.hit{background:linear-gradient(90deg,#ff4d7922,#ffd16622);box-shadow:inset 0 0 0 1px #ff4d7955}
+.row .rs{font-size:19px;flex:0 0 auto;line-height:1}
 .row .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .nm small{font-weight:600;color:var(--muted);font-size:11px;margin-left:5px}
-.row .df{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.row .df{font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
 .row .df.up{color:var(--hot)}
 .row .df.dn{color:var(--cool)}
 .row .am{font-weight:800;font-variant-numeric:tabular-nums;flex:0 0 auto;font-size:17px}
@@ -309,10 +393,9 @@ details.adv[open] summary::before{content:"▾ "}
 .sheet-body{
   position:relative;width:100%;max-width:520px;
   background:linear-gradient(180deg,#20233f,#15172b);
-  border:1px solid var(--line);border-bottom:0;
-  border-radius:22px 22px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);
-  box-shadow:0 -14px 50px rgba(0,0,0,.6);
-  animation:slideup .22s cubic-bezier(.2,.9,.3,1);
+  border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);
+  box-shadow:0 -14px 50px rgba(0,0,0,.6);animation:slideup .22s cubic-bezier(.2,.9,.3,1);
 }
 @keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
 .sheet-body h3{margin:0;font-size:19px;word-break:break-all}
@@ -327,6 +410,7 @@ details.adv[open] summary::before{content:"▾ "}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important}
+  .bulbs i{animation:none}
 }
 </style>
 </head>
@@ -379,15 +463,15 @@ details.adv[open] summary::before{content:"▾ "}
           <div class="d" id="modeDesc"></div>
         </div>
         <div class="seg" id="modeSeg">
-          <button data-mode="normal">払う人</button>
+          <button data-mode="normal">貧乏くじ</button>
           <button data-mode="reverse">おごられ</button>
         </div>
       </div>
 
       <div class="opt">
         <div>
-          <div class="t">当たりの人数</div>
-          <div class="d">大人数のときは2〜3人で分担すると現実的です</div>
+          <div class="t">特別な記号を引く人数</div>
+          <div class="d">大人数のときは2〜3人にすると現実的です</div>
         </div>
         <div class="seg" id="hitsSeg">
           <button data-hits="1">1人</button>
@@ -412,7 +496,7 @@ details.adv[open] summary::before{content:"▾ "}
       <div class="opt">
         <div>
           <div class="t">連続当たりを避ける</div>
-          <div class="d">直前に当たった人を除外して抽選</div>
+          <div class="d">直前に特別な記号を引いた人を除外して抽選</div>
         </div>
         <button class="sw" id="swAvoid" role="switch" aria-label="連続当たりを避ける"></button>
       </div>
@@ -437,14 +521,29 @@ details.adv[open] summary::before{content:"▾ "}
 
   <button id="spin" class="spin">SPIN！</button>
 
-  <section class="card slot">
-    <div class="reels" id="reels" data-n="1">
-      <div class="payline"></div>
-      <div class="reel" id="r0"><div class="strip" id="s0"></div></div>
-      <div class="reel" id="r1"><div class="strip" id="s1"></div></div>
-      <div class="reel" id="r2"><div class="strip" id="s2"></div></div>
+  <section class="cabinet">
+    <div class="marquee">
+      <span class="bulbs"><i></i><i></i><i></i></span>
+      <h2>WARIKAN SLOT</h2>
+      <span class="bulbs"><i></i><i></i><i></i></span>
     </div>
-    <div class="slot-cap" id="slotCap">READY</div>
+    <div class="machine">
+      <div class="screen">
+        <div class="track" id="track"></div>
+      </div>
+      <button class="lever" id="lever" aria-label="レバーを引いて回す">
+        <span class="knob"></span>
+        <span class="arm"></span>
+        <span class="base"></span>
+      </button>
+    </div>
+    <div class="panel">
+      <span class="pl">TOTAL</span>
+      <span class="pv" id="pTotal">¥0</span>
+      <span class="sep"></span>
+      <span class="pv small" id="pLevel">LV.3</span>
+    </div>
+    <div class="cabcap" id="cabCap">insert names to play</div>
   </section>
 
   <section class="card result" id="result" hidden></section>
@@ -454,6 +553,14 @@ details.adv[open] summary::before{content:"▾ "}
     <div class="rank" id="rank"></div>
     <div class="hlist" id="hlist"></div>
     <div class="foot"><button id="clearHist">記録を消す</button></div>
+  </section>
+
+  <section class="card">
+    <span class="lbl">記号の意味</span>
+    <div class="legend" id="legend"></div>
+    <p class="hint muted">
+      数字は「基準額の何倍を払うか」です。実際の金額は、全員の倍率の比で会計の合計を分け合って決まります。
+    </p>
   </section>
 </div>
 
@@ -479,7 +586,7 @@ details.adv[open] summary::before{content:"▾ "}
     <div class="opt">
       <div>
         <div class="t">抽選から外す</div>
-        <div class="d">幹事など。当たりにはなりませんが、支払いはします</div>
+        <div class="d">幹事など。特別な記号は出ず、いつも ⭐ になります</div>
       </div>
       <button class="sw" id="shExc" role="switch" aria-label="抽選から外す"></button>
     </div>
@@ -496,17 +603,42 @@ details.adv[open] summary::before{content:"▾ "}
 (function(){
 'use strict';
 
-/* ============ 設定 ============ */
-var LEVELS = [
-  null,
-  {k:1.00, name:"Lv.1 一撃必殺", desc:"当たった人が<b>全額</b>を支払い。他の人は0円。飲み会が伝説になる。"},
-  {k:0.65, name:"Lv.2 地獄",     desc:"当たった人がほぼ全額。他の人は雀の涙くらいだけ払う。"},
-  {k:0.40, name:"Lv.3 痛い",     desc:"当たった人が多めに負担。他の人は基準額より安くなる。"},
-  {k:0.18, name:"Lv.4 軽傷",     desc:"当たった人がちょっと多め。財布へのダメージは小さめ。"},
-  {k:0.00, name:"Lv.5 端数だけ", desc:"基準額どおりの割り勘。<b>端数だけ</b>を当たった人が引き受ける。"}
-];
-var SYMBOLS = ["🍒","🔔","💎","💰","7️⃣","🍋","⭐","🎯"];
-var ITEM_H = 76;
+/* ============ 記号 ============ */
+/* m は「基準額の何倍を払うか」。実際の金額は全員の m×傾斜 の比で合計を分け合って決まる。 */
+var SYM = {
+  skull : {e:"💀", m:4.0,  n:"ドクロ",     d:"全部持っていかれる"},
+  bomb  : {e:"💣", m:2.2,  n:"ばくだん",   d:"かなり多く払う"},
+  bell  : {e:"🔔", m:1.4,  n:"ベル",       d:"少し多く払う"},
+  star  : {e:"⭐", m:1.0,  n:"スター",     d:"基準どおり"},
+  coin  : {e:"🪙", m:1.0,  n:"コイン",     d:"基準どおり＋端数"},
+  cherry: {e:"🍒", m:0.7,  n:"チェリー",   d:"少し安くなる"},
+  clover: {e:"🍀", m:0.35, n:"クローバー", d:"かなり安くなる"},
+  crown : {e:"👑", m:0,    n:"王冠",       d:"タダ"}
+};
+var REEL_ORDER = ["star","bell","clover","skull","cherry","coin","crown","bomb"];
+
+/* ============ レベル ============ */
+/* hit  … 特別な記号（引く人数は設定で 1〜3 人）
+   extra… もう1人にだけ配られる記号（残りが2人以上いるときのみ）
+   base … それ以外の全員                                             */
+var LEVELS = {
+  normal: [null,
+    {name:"Lv.1 一撃必殺", hit:"skull",  extra:null,    base:"crown"},
+    {name:"Lv.2 地獄",     hit:"skull",  extra:null,    base:"clover"},
+    {name:"Lv.3 痛い",     hit:"bomb",   extra:"crown", base:"star"},
+    {name:"Lv.4 軽傷",     hit:"bell",   extra:"cherry",base:"star"},
+    {name:"Lv.5 端数だけ", hit:"coin",   extra:null,    base:"star"}
+  ],
+  reverse: [null,
+    {name:"Lv.1 完全無料",   hit:"crown",  extra:null,   base:"star"},
+    {name:"Lv.2 大幅値引き", hit:"clover", extra:null,   base:"star"},
+    {name:"Lv.3 お得",       hit:"clover", extra:"bell", base:"star"},
+    {name:"Lv.4 ちょい得",   hit:"cherry", extra:null,   base:"star"},
+    {name:"Lv.5 端数だけ",   hit:"coin",   extra:null,   base:"star"}
+  ]
+};
+
+var ITEM_H = 92;
 var MAX_MEMBERS = 20;
 var STORE_KEY = "warikan-slot-v1";
 
@@ -556,6 +688,7 @@ function toast(msg){
   clearTimeout(toastT);
   toastT = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
+function spec(){ return LEVELS[S.mode][S.level]; }
 
 /* ============ 保存 ============ */
 function save(){
@@ -576,7 +709,7 @@ function load(){
         return {name:String(m.name || ""), w:+m.w || 1, ex:!!m.ex};
       }).filter(function(m){ return m.name; });
     }
-    if(d.level) S.level = d.level;
+    if(d.level) S.level = Math.min(5, Math.max(1, d.level|0));
     if(d.unit) S.unit = d.unit;
     if(d.mode) S.mode = d.mode;
     if(d.hits) S.hits = Math.min(3, Math.max(1, d.hits|0));
@@ -587,52 +720,78 @@ function load(){
   }catch(e){}
 }
 
-/* ============ 計算 ============ */
+/* ============ 抽選と計算 ============ */
+function eligible(){
+  var out = [];
+  S.members.forEach(function(m, i){ if(!m.ex) out.push(i); });
+  return out;
+}
+function hitCount(){
+  return Math.max(1, Math.min(S.hits, eligible().length, S.members.length - 1));
+}
+
+/** 各メンバーに記号を配る。hitIdx が特別な記号を引いた人。 */
+function dealSymbols(n, hitIdx){
+  var sp = spec();
+  var syms = new Array(n).fill(sp.base);
+  hitIdx.forEach(function(i){ syms[i] = sp.hit; });
+
+  // extra は「残りが2人以上いる」ときだけ、抽選対象の中から1人に配る
+  if(sp.extra && n - hitIdx.length >= 2){
+    var cands = eligible().filter(function(i){ return hitIdx.indexOf(i) < 0; });
+    if(cands.length) syms[cands[rnd(cands.length)]] = sp.extra;
+  }
+  return syms;
+}
+
 /**
- * 支払額を決める。
+ * 記号と傾斜から支払額を決める。
  *
- * 基準額 E_i = 合計 × 重み_i / 重みの合計。レベル係数 k は Lv1=1.00 → Lv5=0.00。
- * 「割引される側」が E_i×(1−k) を払い、残り全部を「引き受ける側」が重みに応じて分担する。
- *   通常モード  : 割引される側 = 当たり以外、引き受ける側 = 当たった人
- *   おごられモード: 割引される側 = 当たった人、引き受ける側 = 当たり以外
- * 丸めで出た端数は引き受ける側に unit 単位で配り直すので、合計は必ず会計と一致する。
+ *   支払額_i ∝ 記号の倍率_i × 傾斜_i
+ *
+ * を丸め単位に切り下げて割り当て、余った端数は「端数を引き受ける人」へ
+ * 丸め単位ずつ配り直す。したがって合計は必ず会計の合計と一致する。
+ * 端数を引き受けるのは、貧乏くじモードなら特別な記号を引いた人、
+ * おごられモードなら（得をしていない側で）いちばん倍率が高い人。
  */
-function calc(total, members, level, unit, mode, hitSet){
+function calcAmounts(total, members, syms, unit, mode, hitIdx){
   var n = members.length;
   var amounts = new Array(n).fill(0);
-  if(n === 1){ amounts[0] = total; return amounts; }
 
-  var k = LEVELS[level].k;
-  var totalW = members.reduce(function(a, m){ return a + m.w; }, 0);
-
-  var absorbers = [], discounted = [];
-  for(var i = 0; i < n; i++){
-    var isHit = hitSet.indexOf(i) >= 0;
-    var absorbs = (mode === "normal") ? isHit : !isHit;
-    (absorbs ? absorbers : discounted).push(i);
+  var mw = members.map(function(m, i){ return SYM[syms[i]].m * m.w; });
+  var sumMW = mw.reduce(function(a, b){ return a + b; }, 0);
+  if(sumMW <= 0){                       // 全員 👑 のような極端な場合の保険
+    mw = members.map(function(m){ return m.w; });
+    sumMW = mw.reduce(function(a, b){ return a + b; }, 0);
   }
 
-  discounted.forEach(function(i){
-    var base = total * members[i].w / totalW;
-    amounts[i] = Math.max(0, Math.floor(base * (1 - k) / unit) * unit);
-  });
+  for(var i = 0; i < n; i++){
+    amounts[i] = Math.max(0, Math.floor(total * mw[i] / sumMW / unit) * unit);
+  }
 
-  var rest = total - discounted.reduce(function(a, i){ return a + amounts[i]; }, 0);
-  var absW = absorbers.reduce(function(a, i){ return a + members[i].w; }, 0);
-  absorbers.forEach(function(i){
-    amounts[i] = Math.max(0, Math.floor(rest * members[i].w / absW / unit) * unit);
-  });
+  // 端数の引き受け先を決める
+  var allSame = mw.every(function(v){ return Math.abs(v - mw[0]) < 1e-9; });
+  var carriers;
+  if(mode === "normal" || allSame){
+    carriers = hitIdx.slice();
+  }else{
+    var rest = [];
+    for(var j = 0; j < n; j++) if(hitIdx.indexOf(j) < 0) rest.push(j);
+    if(!rest.length) rest = hitIdx.slice();
+    var top = Math.max.apply(null, rest.map(function(j){ return mw[j]; }));
+    carriers = rest.filter(function(j){ return Math.abs(mw[j] - top) < 1e-9; });
+  }
+  if(!carriers.length) carriers = [0];
 
-  // 丸めで余った分を、引き受ける側にランダムな順で unit ずつ配る
-  var left = rest - absorbers.reduce(function(a, i){ return a + amounts[i]; }, 0);
-  var order = pickSome(absorbers, absorbers.length);
+  var left = total - amounts.reduce(function(a, b){ return a + b; }, 0);
+  var order = pickSome(carriers, carriers.length);
   var p = 0;
-  while(left >= unit && order.length){
+  while(left >= unit){
     amounts[order[p % order.length]] += unit;
     left -= unit;
     p++;
   }
-  if(left > 0 && order.length) amounts[order[p % order.length]] += left;
+  if(left > 0) amounts[order[p % order.length]] += left;
 
   return amounts;
 }
@@ -667,16 +826,7 @@ function vibrate(p){
   if(S.fx && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){}
 }
 
-/* ============ メンバー ============ */
-function eligible(){
-  var out = [];
-  S.members.forEach(function(m, i){ if(!m.ex) out.push(i); });
-  return out;
-}
-function hitCount(){
-  return Math.max(1, Math.min(S.hits, eligible().length, S.members.length - 1));
-}
-
+/* ============ メンバー一覧 ============ */
 function renderMembers(){
   var box = $("members");
   $("cnt").textContent = S.members.length ? "（" + S.members.length + "人）" : "";
@@ -704,81 +854,101 @@ function renderEvenHint(){
   if(!(S.total > 0 && n > 0)){ h.textContent = ""; return; }
   var totalW = S.members.reduce(function(a, m){ return a + m.w; }, 0);
   var weighted = S.members.some(function(m){ return m.w !== 1; });
-  if(weighted){
-    h.textContent = "傾斜配分が有効です。基準額は ×1 の人で " + yen(Math.round(S.total / totalW)) + " です。";
-  }else{
-    h.textContent = "均等割りなら 1人 " + yen(Math.round(S.total / n)) + " です。";
-  }
+  h.textContent = weighted
+    ? "傾斜配分が有効です。基準額は ×1 の人で " + yen(Math.round(S.total / totalW)) + " です。"
+    : "均等割りなら 1人 " + yen(Math.round(S.total / n)) + " です。";
   var ex = S.members.filter(function(m){ return m.ex; }).length;
   if(ex) h.textContent += "（うち " + ex + "人が抽選対象外）";
 }
 
 function updateSpinState(){
-  $("spin").disabled = spinning || S.members.length < 2 || S.total <= 0 || eligible().length === 0;
+  var bad = spinning || S.members.length < 2 || S.total <= 0 || eligible().length === 0;
+  $("spin").disabled = bad;
+  $("lever").disabled = bad;
+  $("pTotal").textContent = yen(S.total);
+  $("pLevel").textContent = "LV." + S.level + (S.mode === "reverse" ? " REV" : "");
 }
 
 /* ============ リール ============ */
-function reelRoles(){
-  var h = S.members.length >= 2 ? hitCount() : 1;
-  if(h >= 3) return ["name","name","name"];
-  if(h === 2) return ["name","name","sym"];
-  return ["sym","name","sym"];
+/** 人数に合わせて列幅と文字サイズを決める。全員が収まらないときだけ横スクロールになる。 */
+function fitColumns(){
+  var track = $("track");
+  var n = Math.max(1, S.members.length);
+  var avail = track.clientWidth || 280;
+  var w = Math.floor((avail - 5 * (n - 1)) / n);
+  w = Math.max(46, Math.min(100, w));
+
+  // 全員が収まるときは中央寄せ、収まらないときだけ左詰めで横スクロール
+  track.classList.toggle("fits", w * n + 5 * (n - 1) <= avail);
+
+  ITEM_H = w < 60 ? 74 : 92;
+  track.style.setProperty("--colw", w + "px");
+  track.style.setProperty("--ih", ITEM_H + "px");
+  track.style.setProperty("--symf", Math.max(21, Math.min(44, Math.round(w * 0.46))) + "px");
+  track.style.setProperty("--platef", (w < 50 ? 8.5 : w < 54 ? 9.5 : w < 66 ? 11 : 12) + "px");
+  track.style.setProperty("--pctf", (w < 54 ? 10.5 : w < 66 ? 12 : 13) + "px");
+  track.style.setProperty("--amtf", (w < 54 ? 9.5 : w < 66 ? 11 : 12) + "px");
 }
+
 function buildReels(){
-  var names = S.members.length ? S.members.map(function(m){ return m.name; }) : ["？"];
-  var roles = reelRoles();
-  $("reels").dataset.n = roles.filter(function(r){ return r === "name"; }).length;
-  roles.forEach(function(role, r){
-    $("r" + r).className = "reel " + role;
-    var pool = role === "name" ? names : SYMBOLS;
+  var track = $("track");
+  if(!S.members.length){
+    track.innerHTML = '<div class="col" style="flex:1 1 auto;width:auto">' +
+      '<div class="plate">？</div><div class="reelwin"><div class="strip">' +
+      '<div class="sym">🎰</div></div></div><div class="pct">—</div><div class="amt">—</div></div>';
+    return;
+  }
+  track.innerHTML = S.members.map(function(m, i){
     var html = "";
-    for(var loop = 0; loop < 14; loop++){
-      for(var i = 0; i < pool.length; i++) html += '<div class="item">' + esc(pool[i]) + "</div>";
+    for(var loop = 0; loop < 12; loop++){
+      for(var k = 0; k < REEL_ORDER.length; k++){
+        html += '<div class="sym">' + SYM[REEL_ORDER[k]].e + "</div>";
+      }
     }
-    var strip = $("s" + r);
-    strip.innerHTML = html;
-    strip.style.transition = "none";
-    strip.style.transform = "translateY(0)";
+    return '<div class="col" data-col="' + i + '">' +
+      '<div class="plate' + (m.ex ? " ex" : "") + '">' + esc(m.name) + "</div>" +
+      '<div class="reelwin"><div class="strip" id="st' + i + '">' + html + "</div></div>" +
+      '<div class="pct" id="pc' + i + '">—</div>' +
+      '<div class="amt" id="am' + i + '">—</div>' +
+    "</div>";
+  }).join("");
+
+  fitColumns();
+
+  // 初期表示は⭐の位置に止めておく
+  S.members.forEach(function(_, i){
+    var st = $("st" + i);
+    st.style.transition = "none";
+    st.style.transform = "translateY(" + (-REEL_ORDER.indexOf("star") * ITEM_H) + "px)";
   });
 }
 
-function spinReels(hitSet, done){
-  var reels = $("reels");
-  reels.classList.add("spinning");
+function spinReels(syms, done){
+  var screen = document.querySelector(".screen");
+  screen.classList.add("spinning");
   var n = S.members.length;
-  var roles = reelRoles();
-  var durations = [1500, 2600, 2050];       // 左 → 右 → 中央（最後）の順に止まる
-  var nameOrder = [];
-  roles.forEach(function(role, r){ if(role === "name") nameOrder.push(r); });
-
-  var targets = roles.map(function(role, r){
-    if(role === "name"){
-      var which = nameOrder.indexOf(r);
-      return hitSet[which] + n * (8 + which);
-    }
-    return rnd(SYMBOLS.length) + SYMBOLS.length * (6 + r);
-  });
-
   var finished = 0;
   var tick = setInterval(function(){ beep(880, 0.02, "square", 0.02); }, 90);
 
-  [0, 1, 2].forEach(function(r){
-    var strip = $("s" + r);
-    strip.style.transition = "none";
-    strip.style.transform = "translateY(0)";
-    void strip.offsetHeight; // reflow
-    strip.style.transition = "transform " + durations[r] + "ms cubic-bezier(.14,.72,.24,1)";
-    strip.style.transform = "translateY(" + (-targets[r] * ITEM_H) + "px)";
+  S.members.forEach(function(_, i){
+    var dur = 1150 + Math.min(i, 9) * 170;
+    var target = REEL_ORDER.indexOf(syms[i]) + REEL_ORDER.length * (7 + (i % 3));
+    var st = $("st" + i);
+    st.style.transition = "none";
+    st.style.transform = "translateY(0)";
+    void st.offsetHeight; // reflow
+    st.style.transition = "transform " + dur + "ms cubic-bezier(.14,.72,.24,1)";
+    st.style.transform = "translateY(" + (-target * ITEM_H) + "px)";
 
     setTimeout(function(){
       beep(220, 0.09, "sine", 0.08);
-      vibrate(18);
-      if(++finished === 3){
+      vibrate(16);
+      if(++finished === n){
         clearInterval(tick);
-        reels.classList.remove("spinning");
+        screen.classList.remove("spinning");
         done();
       }
-    }, durations[r]);
+    }, dur);
   });
 }
 
@@ -792,9 +962,9 @@ function doSpin(){
   if(!pool.length){ toast("全員が抽選対象外です。誰か1人は対象に戻してください"); return; }
 
   var h = hitCount();
-  if(h < S.hits) toast("人数の都合で、当たりは" + h + "人にしました");
+  if(h < S.hits) toast("人数の都合で、特別な記号は" + h + "人にしました");
 
-  // 連続当たり回避：直前の当選者を候補から外す（外すと足りなくなる場合はそのまま）
+  // 連続当たり回避：直前に特別な記号を引いた人を候補から外す
   var last = S.history[0];
   if(S.avoid && last && last.hitNames){
     var trimmed = pool.filter(function(i){ return last.hitNames.indexOf(S.members[i].name) < 0; });
@@ -804,30 +974,42 @@ function doSpin(){
   spinning = true;
   updateSpinState();
   $("result").hidden = true;
-  $("slotCap").textContent = "SPINNING…";
-  document.querySelector(".slot").scrollIntoView({behavior:"smooth", block:"center"});
+  $("cabCap").textContent = "spinning…";
+  S.members.forEach(function(_, i){
+    var pc = $("pc" + i), am = $("am" + i);
+    if(pc){ pc.textContent = "—"; pc.className = "pct"; }
+    if(am) am.textContent = "—";
+  });
 
-  var hitSet = pickSome(pool, h);
+  var lever = $("lever");
+  lever.classList.add("pull");
+  setTimeout(function(){ lever.classList.remove("pull"); }, 260);
+  document.querySelector(".cabinet").scrollIntoView({behavior:"smooth", block:"center"});
 
-  spinReels(hitSet, function(){
-    var amounts = calc(S.total, S.members, S.level, S.unit, S.mode, hitSet);
+  var hitIdx = pickSome(pool, h);
+  var syms = dealSymbols(S.members.length, hitIdx);
+
+  spinReels(syms, function(){
+    var amounts = calcAmounts(S.total, S.members, syms, S.unit, S.mode, hitIdx);
     lastResult = {
       members: S.members.map(function(m){ return {name:m.name, w:m.w, ex:m.ex}; }),
+      syms: syms.slice(),
       amounts: amounts,
-      hitSet: hitSet.slice(),
+      hitIdx: hitIdx.slice(),
       total: S.total,
       level: S.level,
       mode: S.mode
     };
+    paintReelResults(lastResult);
     showResult(lastResult);
 
     S.history.unshift({
       t: Date.now(),
-      hitNames: hitSet.map(function(i){ return S.members[i].name; }),
+      hitNames: hitIdx.map(function(i){ return S.members[i].name; }),
       total: S.total,
       level: S.level,
       mode: S.mode,
-      amount: hitSet.reduce(function(a, i){ return a + amounts[i]; }, 0)
+      amount: hitIdx.reduce(function(a, i){ return a + amounts[i]; }, 0)
     });
     S.history = S.history.slice(0, 50);
     save();
@@ -836,36 +1018,64 @@ function doSpin(){
     fanfare();
     vibrate([0, 60, 40, 120]);
     spinning = false;
-    $("slotCap").textContent = S.mode === "normal" ? "当たり！ 🎉" : "おごられ確定！ 🎉";
+    $("cabCap").textContent = S.mode === "normal" ? "結果が出ました 🎉" : "おごられ確定 🎉";
     updateSpinState();
-    setTimeout(function(){ $("result").scrollIntoView({behavior:"smooth", block:"center"}); }, 120);
+
+    // 特別な記号を引いた人の列を画面内に寄せる
+    var col = document.querySelector('.col[data-col="' + hitIdx[0] + '"]');
+    if(col) col.scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"});
+    setTimeout(function(){ $("result").scrollIntoView({behavior:"smooth", block:"center"}); }, 400);
   });
 }
 
-/* ============ 結果 ============ */
-function showResult(R){
+/* ============ 表示 ============ */
+function basisOf(R){
   var totalW = R.members.reduce(function(a, m){ return a + m.w; }, 0);
-  var isHit = function(i){ return R.hitSet.indexOf(i) >= 0; };
+  return R.members.map(function(m){ return R.total * m.w / totalW; });
+}
+function pctText(amount, basis){
+  if(basis <= 0) return "±0%";
+  var p = Math.round((amount / basis - 1) * 100);
+  return (p > 0 ? "+" : p < 0 ? "−" : "±") + Math.abs(p) + "%";
+}
+function pctClass(amount, basis){
+  if(basis <= 0) return "";
+  var p = Math.round((amount / basis - 1) * 100);
+  return p > 0 ? "up" : p < 0 ? "dn" : "";
+}
+
+function paintReelResults(R){
+  var basis = basisOf(R);
+  R.members.forEach(function(_, i){
+    var pc = $("pc" + i), am = $("am" + i);
+    if(pc){
+      pc.textContent = pctText(R.amounts[i], basis[i]);
+      pc.className = "pct " + pctClass(R.amounts[i], basis[i]);
+    }
+    if(am) am.textContent = yen(R.amounts[i]);
+  });
+}
+
+function showResult(R){
+  var basis = basisOf(R);
+  var isHit = function(i){ return R.hitIdx.indexOf(i) >= 0; };
 
   var rows = R.members.map(function(m, i){
-    var base = R.total * m.w / totalW;
-    var d = R.amounts[i] - base;
-    var cls = d > 0.5 ? "up" : (d < -0.5 ? "dn" : "");
     var note = "";
     if(m.w !== 1) note += "×" + m.w;
     if(m.ex) note += (note ? " / " : "") + "抽選外";
     return '<div class="row' + (isHit(i) ? " hit" : "") + '">' +
-      '<span class="nm">' + (isHit(i) ? (R.mode === "normal" ? "😱 " : "😇 ") : "") + esc(m.name) +
-        (note ? "<small>" + esc(note) + "</small>" : "") + "</span>" +
-      '<span class="df ' + cls + '">' +
-        (Math.abs(d) < 0.5 ? "±0" : (d > 0 ? "+" : "") + Math.round(d).toLocaleString("ja-JP")) + "</span>" +
+      '<span class="rs">' + SYM[R.syms[i]].e + "</span>" +
+      '<span class="nm">' + esc(m.name) + (note ? "<small>" + esc(note) + "</small>" : "") + "</span>" +
+      '<span class="df ' + pctClass(R.amounts[i], basis[i]) + '">' + pctText(R.amounts[i], basis[i]) + "</span>" +
       '<span class="am">' + yen(R.amounts[i]) + "</span>" +
     "</div>";
   }).join("");
 
-  var hitNames = R.hitSet.map(function(i){ return R.members[i].name; });
-  var hitTotal = R.hitSet.reduce(function(a, i){ return a + R.amounts[i]; }, 0);
+  var hitNames = R.hitIdx.map(function(i){ return R.members[i].name; });
+  var hitTotal = R.hitIdx.reduce(function(a, i){ return a + R.amounts[i]; }, 0);
   var sum = R.amounts.reduce(function(a, b){ return a + b; }, 0);
+  var sp = LEVELS[R.mode][R.level];
 
   var paytoHtml = "";
   if(S.payto){
@@ -877,14 +1087,12 @@ function showResult(R){
 
   $("result").innerHTML =
     '<div class="win">' +
-      '<div class="k">' + (R.mode === "normal" ? "本日の犠牲者" : "本日のラッキーパーソン") + "</div>" +
+      '<div class="k">' + SYM[sp.hit].e + " を引いたのは</div>" +
       '<div class="n' + (hitNames.length > 1 ? " multi" : "") + '">' + esc(hitNames.join("・")) + "</div>" +
-      '<div class="a">' + (hitNames.length > 1 ? "合わせて " : "") +
-        "<b>" + yen(hitTotal) + "</b> の支払い</div>" +
+      '<div class="a">' + (hitNames.length > 1 ? "合わせて " : "") + "<b>" + yen(hitTotal) + "</b> の支払い</div>" +
     "</div>" +
     '<div class="rows">' + rows + "</div>" +
-    '<div class="sum"><span>合計 ' + yen(sum) + " / " + R.members.length + "人</span>" +
-      "<span>" + LEVELS[R.level].name + "</span></div>" +
+    '<div class="sum"><span>合計 ' + yen(sum) + " / " + R.members.length + "人</span><span>" + sp.name + "</span></div>" +
     paytoHtml +
     '<div class="acts">' +
       '<button id="btnCopy">結果をコピー</button>' +
@@ -897,14 +1105,13 @@ function showResult(R){
 }
 
 function resultText(R){
+  var basis = basisOf(R);
   var lines = ["🎰 割り勘スロット の結果"];
-  lines.push("合計 " + yen(R.total) + " / " + R.members.length + "人 / " + LEVELS[R.level].name);
+  lines.push("合計 " + yen(R.total) + " / " + R.members.length + "人 / " + LEVELS[R.mode][R.level].name);
   lines.push("");
-  R.hitSet.forEach(function(i){
-    lines.push((R.mode === "normal" ? "😱 当たり: " : "😇 おごられ: ") + R.members[i].name + "  " + yen(R.amounts[i]));
-  });
   R.members.forEach(function(m, i){
-    if(R.hitSet.indexOf(i) < 0) lines.push("・" + m.name + "  " + yen(R.amounts[i]));
+    lines.push(SYM[R.syms[i]].e + " " + m.name + "  " + yen(R.amounts[i]) +
+               "（" + pctText(R.amounts[i], basis[i]) + "）");
   });
   if(S.payto){ lines.push(""); lines.push("集金先: " + S.payto); }
   return lines.join("\n");
@@ -960,19 +1167,26 @@ function renderHistory(){
   }).join("");
 }
 
+/* ============ 凡例 ============ */
+function renderLegend(){
+  $("legend").innerHTML = REEL_ORDER.slice().sort(function(a, b){
+    return SYM[b].m - SYM[a].m;
+  }).map(function(k){
+    var s = SYM[k];
+    return '<div><span class="e">' + s.e + '</span><span class="n">' + esc(s.n) + "</span>" +
+           '<span class="m">×' + s.m + "</span></div>";
+  }).join("");
+}
+
 /* ============ メンバー設定シート ============ */
 function openSheet(i){
   sheetIdx = i;
-  var m = S.members[i];
-  $("shName").textContent = m.name;
+  $("shName").textContent = S.members[i].name;
   $("shSub").textContent = "このメンバーの設定";
   syncSheet();
   $("sheet").hidden = false;
 }
-function closeSheet(){
-  $("sheet").hidden = true;
-  sheetIdx = -1;
-}
+function closeSheet(){ $("sheet").hidden = true; sheetIdx = -1; }
 function syncSheet(){
   if(sheetIdx < 0) return;
   var m = S.members[sheetIdx];
@@ -1004,9 +1218,19 @@ function addMember(){
 function setLevel(v){
   S.level = v;
   $("level").value = v;
-  $("levelName").textContent = LEVELS[v].name;
-  $("levelDesc").innerHTML = LEVELS[v].desc;
+  renderLevelInfo();
   save();
+  updateSpinState();
+}
+function renderLevelInfo(){
+  var sp = spec();
+  var h = S.members.length >= 2 ? hitCount() : S.hits;
+  var parts = [];
+  parts.push(SYM[sp.hit].e + " が " + h + "人（" + SYM[sp.hit].d + "）");
+  if(sp.extra) parts.push(SYM[sp.extra].e + " が 1人（" + SYM[sp.extra].d + "）");
+  parts.push("のこりは " + SYM[sp.base].e + "（" + SYM[sp.base].d + "）");
+  $("levelName").textContent = sp.name;
+  $("levelDesc").textContent = parts.join(" ／ ");
 }
 function syncSeg(){
   Array.prototype.forEach.call($("modeSeg").children, function(b){
@@ -1019,14 +1243,16 @@ function syncSeg(){
     b.classList.toggle("on", +b.dataset.hits === S.hits);
   });
   $("modeDesc").textContent = S.mode === "normal"
-    ? "当たった人が多く払う（通常）"
-    : "当たった人が安くなる／タダになる";
+    ? "引いた人が多く払う（通常）"
+    : "引いた人が安くなる／タダになる";
   $("swAvoid").classList.toggle("on", S.avoid);
   $("swFx").classList.toggle("on", S.fx);
+  renderLevelInfo();
 }
 
 /* ============ 初期化 ============ */
 load();
+renderLegend();
 setLevel(S.level);
 syncSeg();
 $("payto").value = S.payto;
@@ -1050,7 +1276,7 @@ $("nameInput").addEventListener("keydown", function(e){
 });
 $("members").addEventListener("click", function(e){
   var del = e.target.closest("[data-del]");
-  if(del){ S.members.splice(+del.dataset.del, 1); save(); renderMembers(); return; }
+  if(del){ S.members.splice(+del.dataset.del, 1); save(); renderMembers(); renderLevelInfo(); return; }
   var ed = e.target.closest("[data-edit]");
   if(ed) openSheet(+ed.dataset.edit);
 });
@@ -1058,7 +1284,7 @@ $("members").addEventListener("click", function(e){
 $("level").addEventListener("input", function(){ setLevel(+this.value); });
 $("modeSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-mode]"); if(!b) return;
-  S.mode = b.dataset.mode; save(); syncSeg();
+  S.mode = b.dataset.mode; save(); syncSeg(); updateSpinState();
 });
 $("unitSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-unit]"); if(!b) return;
@@ -1066,7 +1292,7 @@ $("unitSeg").addEventListener("click", function(e){
 });
 $("hitsSeg").addEventListener("click", function(e){
   var b = e.target.closest("[data-hits]"); if(!b) return;
-  S.hits = +b.dataset.hits; save(); syncSeg(); buildReels();
+  S.hits = +b.dataset.hits; save(); syncSeg();
 });
 $("swAvoid").addEventListener("click", function(){ S.avoid = !S.avoid; save(); syncSeg(); });
 $("swFx").addEventListener("click", function(){
@@ -1076,6 +1302,7 @@ $("swFx").addEventListener("click", function(){
 $("payto").addEventListener("input", function(){ S.payto = this.value.trim(); save(); });
 
 $("spin").addEventListener("click", doSpin);
+$("lever").addEventListener("click", doSpin);
 $("clearHist").addEventListener("click", function(){
   if(!confirm("これまでの記録を全部消しますか？")) return;
   S.history = []; save(); renderHistory(); toast("記録を消しました");
@@ -1091,8 +1318,28 @@ $("shExc").addEventListener("click", function(){
   if(sheetIdx < 0) return;
   S.members[sheetIdx].ex = !S.members[sheetIdx].ex;
   save(); syncSheet();
-  var i = sheetIdx; renderMembers(); sheetIdx = i;
+  var i = sheetIdx; renderMembers(); renderLevelInfo(); sheetIdx = i;
 });
+// 画面幅が変わったら列幅を組み直し、直前の結果はそのまま復元する
+var resizeT;
+window.addEventListener("resize", function(){
+  clearTimeout(resizeT);
+  resizeT = setTimeout(function(){
+    if(spinning) return;
+    var keep = lastResult;
+    buildReels();
+    if(keep && keep.members.length === S.members.length){
+      keep.syms.forEach(function(k, i){
+        var st = $("st" + i);
+        if(!st) return;
+        st.style.transition = "none";
+        st.style.transform = "translateY(" + (-REEL_ORDER.indexOf(k) * ITEM_H) + "px)";
+      });
+      paintReelResults(keep);
+    }
+  }, 150);
+});
+
 $("shOk").addEventListener("click", closeSheet);
 $("sheetBg").addEventListener("click", closeSheet);
 document.addEventListener("keydown", function(e){
