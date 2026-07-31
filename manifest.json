@@ -1,0 +1,16 @@
+{
+  "name": "割り勘スロット",
+  "short_name": "割り勘スロット",
+  "description": "友達との食事の割り勘を、スロットで運命に任せて決めるアプリ。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0c16",
+  "theme_color": "#0b0c16",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

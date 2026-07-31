@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1d4d"/>
+      <stop offset="1" stop-color="#0b0c16"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffa62b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="86" y="150" width="340" height="150" rx="24" fill="#07080f"/>
+  <rect x="104" y="168" width="94" height="114" rx="14" fill="#fdfbf3"/>
+  <rect x="209" y="168" width="94" height="114" rx="14" fill="#fdfbf3"/>
+  <rect x="314" y="168" width="94" height="114" rx="14" fill="#fdfbf3"/>
+  <text x="151" y="248" font-size="72" font-family="serif" font-weight="bold" fill="#ff4d79" text-anchor="middle">7</text>
+  <text x="256" y="248" font-size="72" font-family="serif" font-weight="bold" fill="#ff4d79" text-anchor="middle">7</text>
+  <text x="361" y="248" font-size="72" font-family="serif" font-weight="bold" fill="#ff4d79" text-anchor="middle">7</text>
+  <text x="256" y="404" font-size="112" font-family="sans-serif" font-weight="bold" fill="url(#gold)" text-anchor="middle">¥</text>
+</svg>

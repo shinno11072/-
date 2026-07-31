@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c16">
+<meta name="description" content="友達との食事の割り勘を、スロットで運命に任せて決めるアプリ。">
+<title>割り勘スロット</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="割り勘スロット">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#0b0c16;
+  --bg2:#141629;
+  --card:#191b32;
+  --card2:#22254180;
+  --line:#2e3157;
+  --ink:#f2f3ff;
+  --muted:#9aa0c9;
+  --gold:#ffd166;
+  --gold2:#ffa62b;
+  --hot:#ff4d79;
+  --cool:#38e0d0;
+  --ih:76px;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #2a2050 0%, transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, #10233d 0%, transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  min-height:100dvh;
+}
+.app{
+  max-width:520px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 40px);
+}
+.hd{text-align:center;margin-bottom:18px}
+.hd h1{
+  margin:0;font-size:26px;letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff 20%,var(--gold) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(255,209,102,.25);
+}
+.hd .sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+.card{
+  background:linear-gradient(180deg,var(--card),#15172b);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.lbl{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:var(--muted);margin:0 0 8px;
+}
+.lbl+.lbl,.card>.lbl:not(:first-child){margin-top:20px}
+.muted{color:var(--muted);font-weight:400;letter-spacing:0}
+
+/* --- amount --- */
+.amount-row{
+  display:flex;align-items:center;gap:8px;
+  background:#0e1020;border:1px solid var(--line);border-radius:14px;
+  padding:10px 14px;
+}
+.amount-row .yen{font-size:24px;color:var(--gold);font-weight:700}
+#total{
+  flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);
+  font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;
+  padding:2px 0;width:100%;
+}
+#total::placeholder{color:#4a4e7a}
+.hint{margin:8px 2px 0;font-size:12px;color:var(--muted);min-height:1em}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{
+  background:#232647;border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;
+  cursor:pointer;
+}
+.chips button:active{transform:scale(.95)}
+.chips .ghost{background:transparent;color:var(--muted)}
+
+/* --- members --- */
+.add-row{display:flex;gap:8px}
+.add-row input{
+  flex:1;min-width:0;background:#0e1020;border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;color:var(--ink);font-size:16px;outline:none;
+}
+.add-row input::placeholder{color:#4a4e7a}
+.add-row input:focus{border-color:#4b4f8f}
+.btn-sm{
+  background:linear-gradient(180deg,var(--gold),var(--gold2));border:0;color:#2a1c00;
+  font-weight:800;border-radius:12px;padding:0 18px;font-size:15px;cursor:pointer;
+}
+.btn-sm:active{transform:scale(.96)}
+.members{margin-top:12px}
+.mchip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#252a52;border:1px solid #3a3f75;border-radius:999px;
+  padding:8px 8px 8px 14px;font-size:14px;font-weight:600;
+}
+.mchip b{font-weight:700}
+.mchip .x{
+  width:22px;height:22px;border-radius:50%;border:0;background:#3d4380;color:#cdd2ff;
+  font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
+}
+.empty{color:var(--muted);font-size:13px;padding:4px 2px}
+
+/* --- level --- */
+.range-wrap{padding:0 2px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:8px;border-radius:99px;
+  background:linear-gradient(90deg,var(--hot),var(--gold),var(--cool));
+}
+input[type=range]::-moz-range-track{
+  height:8px;border-radius:99px;
+  background:linear-gradient(90deg,var(--hot),var(--gold),var(--cool));
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+  background:#fff;border:4px solid var(--gold);margin-top:-10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--gold);
+  box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:pointer;
+}
+.ticks{display:flex;justify-content:space-between;padding:0 10px;margin-top:-6px}
+.ticks span{font-size:11px;color:var(--muted)}
+.level-info{
+  margin-top:10px;background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;
+}
+.level-info strong{display:block;font-size:16px;margin-bottom:3px}
+.level-info span{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* --- advanced --- */
+details.adv{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+details.adv summary{
+  cursor:pointer;font-size:13px;color:var(--muted);font-weight:600;list-style:none;
+}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:"▸ ";transition:.2s}
+details.adv[open] summary::before{content:"▾ "}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.opt .t{font-size:14px;font-weight:600}
+.opt .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+.seg{display:flex;background:#0e1020;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:0 0 auto}
+.seg button{
+  background:none;border:0;color:var(--muted);padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer;
+}
+.seg button.on{background:var(--gold);color:#2a1c00}
+.sw{
+  position:relative;width:50px;height:30px;border-radius:99px;background:#33375f;border:0;
+  cursor:pointer;flex:0 0 auto;transition:.2s;
+}
+.sw::after{
+  content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;transition:.2s;
+}
+.sw.on{background:var(--cool)}
+.sw.on::after{left:23px}
+
+/* --- spin button --- */
+.spin{
+  width:100%;border:0;border-radius:20px;padding:20px;
+  font-size:22px;font-weight:900;letter-spacing:.14em;
+  color:#3a1500;cursor:pointer;
+  background:linear-gradient(180deg,#ffe08a,var(--gold) 40%,var(--gold2));
+  box-shadow:0 8px 0 #b4700f,0 14px 30px rgba(255,166,43,.35);
+  margin-bottom:16px;
+  transition:transform .06s,box-shadow .06s;
+}
+.spin:active{transform:translateY(6px);box-shadow:0 2px 0 #b4700f,0 6px 16px rgba(255,166,43,.3)}
+.spin:disabled{background:#3a3d63;color:#7b80ad;box-shadow:none;cursor:default;transform:none}
+
+/* --- slot --- */
+.slot{
+  padding:14px;
+  background:linear-gradient(180deg,#2b1d4d,#1a1230);
+  border:1px solid #4a3a7a;
+}
+.reels{
+  display:flex;gap:8px;
+  background:#07080f;border-radius:14px;padding:8px;
+  border:2px solid #000;
+  box-shadow:inset 0 6px 18px rgba(0,0,0,.9);
+  position:relative;overflow:hidden;
+}
+.reels::before,.reels::after{
+  content:"";position:absolute;left:0;right:0;height:26px;pointer-events:none;z-index:3;
+}
+.reels::before{top:8px;background:linear-gradient(180deg,#07080f,transparent)}
+.reels::after{bottom:8px;background:linear-gradient(0deg,#07080f,transparent)}
+.reel{
+  height:var(--ih);overflow:hidden;border-radius:9px;
+  background:linear-gradient(180deg,#fdfbf3,#e6e2d2);
+  position:relative;
+}
+.reel.side{flex:0 0 56px}
+.reel.main{flex:1;min-width:0}
+.strip{will-change:transform}
+.item{
+  height:var(--ih);display:grid;place-items:center;
+  color:#1a1730;font-weight:800;padding:0 6px;
+}
+.reel.side .item{font-size:30px}
+.reel.main .item{
+  font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:100%;letter-spacing:.02em;
+}
+.reels.spinning .strip{filter:blur(1px)}
+.payline{
+  position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,77,121,.5);
+  transform:translateY(-1px);z-index:2;pointer-events:none;
+}
+.slot-cap{
+  text-align:center;font-size:11px;color:#b6a9e0;letter-spacing:.2em;margin-top:10px;
+}
+
+/* --- result --- */
+.result{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.win{
+  text-align:center;padding:6px 0 14px;border-bottom:1px dashed var(--line);margin-bottom:14px;
+}
+.win .k{font-size:12px;color:var(--muted);letter-spacing:.2em}
+.win .n{font-size:30px;font-weight:900;margin:6px 0 2px;color:var(--gold);word-break:break-all}
+.win .a{font-size:15px;color:var(--ink)}
+.win .a b{font-size:22px}
+.rows{display:flex;flex-direction:column;gap:2px}
+.row{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;
+}
+.row:nth-child(odd){background:#ffffff08}
+.row.hit{background:linear-gradient(90deg,#ff4d7922,#ffd16622);box-shadow:inset 0 0 0 1px #ff4d7955}
+.row .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .df{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.row .df.up{color:var(--hot)}
+.row .df.dn{color:var(--cool)}
+.row .am{font-weight:800;font-variant-numeric:tabular-nums;flex:0 0 auto;font-size:17px}
+.sum{
+  display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+  margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);
+}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts button{
+  flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);
+  background:#232647;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;
+}
+.acts button.primary{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1c00;border:0}
+.acts button:active{transform:scale(.97)}
+
+/* --- history --- */
+.hist h2{font-size:14px;margin:0 0 12px;letter-spacing:.06em}
+.rank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.rank .r{
+  background:#232647;border:1px solid var(--line);border-radius:10px;
+  padding:7px 11px;font-size:13px;
+}
+.rank .r b{color:var(--gold);margin-left:6px}
+.hlist{display:flex;flex-direction:column;gap:8px;max-height:230px;overflow-y:auto}
+.h{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.h .hn{color:var(--ink);font-weight:700}
+.h .hd2{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.foot{text-align:center;margin-top:20px}
+.foot button{background:none;border:0;color:#5c6193;font-size:12px;cursor:pointer;text-decoration:underline}
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);
+  transform:translate(-50%,20px);background:#fff;color:#111;font-weight:700;font-size:14px;
+  padding:12px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <h1>🎰 割り勘スロット</h1>
+    <p class="sub">今日の支払いは、運命が決める。</p>
+  </header>
+
+  <section class="card">
+    <label class="lbl" for="total">会計の合計金額</label>
+    <div class="amount-row">
+      <span class="yen">¥</span>
+      <input id="total" type="text" inputmode="numeric" placeholder="0" autocomplete="off" enterkeyhint="done">
+    </div>
+    <div class="chips">
+      <button data-add="1000">+1,000</button>
+      <button data-add="3000">+3,000</button>
+      <button data-add="5000">+5,000</button>
+      <button data-add="10000">+10,000</button>
+      <button class="ghost" data-add="clear">クリア</button>
+    </div>
+    <p class="hint" id="evenHint"></p>
+
+    <label class="lbl">参加メンバー <span class="muted" id="cnt"></span></label>
+    <div class="add-row">
+      <input id="nameInput" type="text" placeholder="名前を入力" maxlength="10" autocomplete="off" enterkeyhint="done">
+      <button id="addBtn" class="btn-sm">追加</button>
+    </div>
+    <div id="members" class="chips members"></div>
+
+    <label class="lbl">えげつなさレベル</label>
+    <div class="range-wrap">
+      <input id="level" type="range" min="1" max="5" value="3" step="1">
+      <div class="ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    </div>
+    <div class="level-info">
+      <strong id="levelName"></strong>
+      <span id="levelDesc"></span>
+    </div>
+
+    <details class="adv">
+      <summary>詳細設定</summary>
+
+      <div class="opt">
+        <div>
+          <div class="t">モード</div>
+          <div class="d" id="modeDesc"></div>
+        </div>
+        <div class="seg" id="modeSeg">
+          <button data-mode="normal">払う人</button>
+          <button data-mode="reverse">おごられ</button>
+        </div>
+      </div>
+
+      <div class="opt">
+        <div>
+          <div class="t">端数の丸め</div>
+          <div class="d">みんなの支払額をこの単位に揃えます</div>
+        </div>
+        <div class="seg" id="unitSeg">
+          <button data-unit="1">1円</button>
+          <button data-unit="10">10円</button>
+          <button data-unit="100">100円</button>
+          <button data-unit="500">500円</button>
+        </div>
+      </div>
+
+      <div class="opt">
+        <div>
+          <div class="t">連続当たりを避ける</div>
+          <div class="d">直前に当たった人を除外して抽選</div>
+        </div>
+        <button class="sw" id="swAvoid" role="switch" aria-label="連続当たりを避ける"></button>
+      </div>
+
+      <div class="opt">
+        <div>
+          <div class="t">音・バイブ</div>
+          <div class="d">スロット音と当選時の振動</div>
+        </div>
+        <button class="sw" id="swFx" role="switch" aria-label="音とバイブ"></button>
+      </div>
+    </details>
+  </section>
+
+  <button id="spin" class="spin">SPIN！</button>
+
+  <section class="card slot">
+    <div class="reels" id="reels">
+      <div class="payline"></div>
+      <div class="reel side"><div class="strip" id="s0"></div></div>
+      <div class="reel main"><div class="strip" id="s1"></div></div>
+      <div class="reel side"><div class="strip" id="s2"></div></div>
+    </div>
+    <div class="slot-cap" id="slotCap">READY</div>
+  </section>
+
+  <section class="card result" id="result" hidden></section>
+
+  <section class="card hist" id="histCard" hidden>
+    <h2>📊 これまでの記録</h2>
+    <div class="rank" id="rank"></div>
+    <div class="hlist" id="hlist"></div>
+    <div class="foot"><button id="clearHist">記録を消す</button></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ 設定 ============ */
+var LEVELS = [
+  null,
+  {k:1.00, name:"Lv.1 一撃必殺", desc:"当たった人が<b>全額</b>を支払い。他の人は0円。飲み会が伝説になる。"},
+  {k:0.65, name:"Lv.2 地獄",     desc:"当たった人がほぼ全額。他の人は雀の涙くらいだけ払う。"},
+  {k:0.40, name:"Lv.3 痛い",     desc:"当たった人が多めに負担。他の人は均等割りより安くなる。"},
+  {k:0.18, name:"Lv.4 軽傷",     desc:"当たった人がちょっと多め。財布へのダメージは小さめ。"},
+  {k:0.00, name:"Lv.5 端数だけ", desc:"ほぼ均等割り。<b>端数だけ</b>を当たった人が引き受ける。"}
+];
+var SYMBOLS = ["🍒","🔔","💎","💰","7️⃣","🍋","⭐","🎯"];
+var ITEM_H = 76;
+var MAX_MEMBERS = 20;
+var STORE_KEY = "warikan-slot-v1";
+
+/* ============ 状態 ============ */
+var S = {
+  members: [],
+  total: 0,
+  level: 3,
+  unit: 100,
+  mode: "normal",
+  avoid: true,
+  fx: true,
+  history: []
+};
+var spinning = false;
+var lastResult = null;
+
+/* ============ ユーティリティ ============ */
+function $(id){ return document.getElementById(id); }
+function yen(n){ return "¥" + n.toLocaleString("ja-JP"); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function rnd(n){
+  if(window.crypto && crypto.getRandomValues){
+    var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n;
+    do { crypto.getRandomValues(a); } while(a[0] >= lim);
+    return a[0] % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+var toastT;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+}
+
+/* ============ 保存 ============ */
+function save(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      members:S.members, level:S.level, unit:S.unit, mode:S.mode,
+      avoid:S.avoid, fx:S.fx, history:S.history.slice(0,50)
+    }));
+  }catch(e){}
+}
+function load(){
+  try{
+    var d = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    if(Array.isArray(d.members)) S.members = d.members.slice(0, MAX_MEMBERS);
+    if(d.level) S.level = d.level;
+    if(d.unit) S.unit = d.unit;
+    if(d.mode) S.mode = d.mode;
+    if(typeof d.avoid === "boolean") S.avoid = d.avoid;
+    if(typeof d.fx === "boolean") S.fx = d.fx;
+    if(Array.isArray(d.history)) S.history = d.history;
+  }catch(e){}
+}
+
+/* ============ 計算 ============ */
+/**
+ * 支払額を計算する。
+ * normal : 当たった人が多く払う（k=1 で全額、k=0 で均等割り＋端数負担）
+ * reverse: 当たった人が安くなる（k=1 で0円、k=0 で均等割り）
+ * 丸めで出た端数は必ず誰か一人が引き受けるので、合計は必ず一致する。
+ */
+function calc(total, n, level, unit, mode, hit){
+  var amounts = new Array(n).fill(0);
+  if(n === 1){ amounts[0] = total; return {amounts:amounts, carrier:0}; }
+
+  var k = LEVELS[level].k;
+  var even = total / n;
+  var carrier;
+
+  if(mode === "normal"){
+    var hitRaw = even + k * (total - even);
+    var other = Math.floor((total - hitRaw) / (n - 1) / unit) * unit;
+    if(other < 0) other = 0;
+    for(var i = 0; i < n; i++) amounts[i] = other;
+    amounts[hit] = total - other * (n - 1);
+    carrier = hit;
+  }else{
+    var hitAmt = Math.floor(even * (1 - k) / unit) * unit;
+    if(hitAmt < 0) hitAmt = 0;
+    var rest = total - hitAmt;
+    var o = Math.floor(rest / (n - 1) / unit) * unit;
+    if(o < 0) o = 0;
+    for(var j = 0; j < n; j++) amounts[j] = o;
+    amounts[hit] = hitAmt;
+    // 端数はランダムな1人（当たった人以外）が引き受ける
+    var others = [];
+    for(var m = 0; m < n; m++) if(m !== hit) others.push(m);
+    carrier = others[rnd(others.length)];
+    amounts[carrier] += rest - o * (n - 1);
+  }
+  return {amounts:amounts, carrier:carrier};
+}
+
+/* ============ 効果音 ============ */
+var actx = null;
+function ac(){
+  if(!S.fx) return null;
+  try{
+    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === "suspended") actx.resume();
+    return actx;
+  }catch(e){ return null; }
+}
+function beep(freq, dur, type, vol){
+  var c = ac(); if(!c) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || "square";
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.05, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(); o.stop(c.currentTime + dur);
+}
+function fanfare(){
+  var c = ac(); if(!c) return;
+  [523, 659, 784, 1047].forEach(function(f, i){
+    setTimeout(function(){ beep(f, 0.28, "triangle", 0.09); }, i * 110);
+  });
+}
+function vibrate(p){
+  if(S.fx && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){}
+}
+
+/* ============ 描画：メンバー ============ */
+function renderMembers(){
+  var box = $("members");
+  $("cnt").textContent = S.members.length ? "（" + S.members.length + "人）" : "";
+  if(!S.members.length){
+    box.innerHTML = '<div class="empty">まだ誰もいません。名前を追加してください（2人以上）。</div>';
+  }else{
+    box.innerHTML = S.members.map(function(m, i){
+      return '<span class="mchip"><b>' + esc(m) + '</b>' +
+             '<button class="x" data-del="' + i + '" aria-label="' + esc(m) + 'を削除">×</button></span>';
+    }).join("");
+  }
+  // メンバーが変わると前回の結果は無効になるので隠す
+  $("result").hidden = true;
+  renderEvenHint();
+  buildReels();
+  updateSpinState();
+}
+function renderEvenHint(){
+  var h = $("evenHint");
+  if(S.total > 0 && S.members.length > 0){
+    h.textContent = "均等割りなら 1人 " + yen(Math.round(S.total / S.members.length)) + " です。";
+  }else{
+    h.textContent = "";
+  }
+}
+function updateSpinState(){
+  $("spin").disabled = spinning || S.members.length < 2 || S.total <= 0;
+}
+
+/* ============ 描画：リール ============ */
+function buildReels(){
+  var names = S.members.length ? S.members : ["？"];
+  [0,1,2].forEach(function(r){
+    var strip = $("s" + r);
+    var pool = (r === 1) ? names : SYMBOLS;
+    var html = "";
+    for(var loop = 0; loop < 14; loop++){
+      for(var i = 0; i < pool.length; i++){
+        html += '<div class="item">' + esc(pool[i]) + "</div>";
+      }
+    }
+    strip.innerHTML = html;
+    strip.style.transition = "none";
+    strip.style.transform = "translateY(0)";
+  });
+}
+
+function spinReels(hitIndex, done){
+  var reels = $("reels");
+  reels.classList.add("spinning");
+  var n = S.members.length;
+  var durations = [1500, 2600, 2050];   // 左 → 右 → 中央(最後) の順に止まる
+  var targets = [
+    rnd(SYMBOLS.length) + SYMBOLS.length * 6,
+    hitIndex + n * 8,
+    rnd(SYMBOLS.length) + SYMBOLS.length * 7
+  ];
+  var finished = 0;
+
+  var tick = setInterval(function(){ beep(880, 0.02, "square", 0.02); }, 90);
+
+  [0,1,2].forEach(function(r){
+    var strip = $("s" + r);
+    strip.style.transition = "none";
+    strip.style.transform = "translateY(0)";
+    void strip.offsetHeight; // reflow
+    strip.style.transition = "transform " + durations[r] + "ms cubic-bezier(.14,.72,.24,1)";
+    strip.style.transform = "translateY(" + (-targets[r] * ITEM_H) + "px)";
+
+    setTimeout(function(){
+      beep(220, 0.09, "sine", 0.08);
+      vibrate(18);
+      finished++;
+      if(finished === 3){
+        clearInterval(tick);
+        reels.classList.remove("spinning");
+        done();
+      }
+    }, durations[r]);
+  });
+}
+
+/* ============ SPIN ============ */
+function doSpin(){
+  if(spinning) return;
+  if(S.members.length < 2){ toast("メンバーを2人以上追加してください"); return; }
+  if(S.total <= 0){ toast("合計金額を入力してください"); return; }
+
+  spinning = true;
+  updateSpinState();
+  $("result").hidden = true;
+  $("slotCap").textContent = "SPINNING…";
+  document.querySelector(".slot").scrollIntoView({behavior:"smooth", block:"center"});
+
+  // 抽選：連続当たり回避が有効なら、直前の当選者を候補から除く
+  var pool = S.members.map(function(_, i){ return i; });
+  var last = S.history[0];
+  if(S.avoid && last && S.members.length > 2){
+    var li = S.members.indexOf(last.hitName);
+    if(li >= 0) pool = pool.filter(function(i){ return i !== li; });
+  }
+  var hit = pool[rnd(pool.length)];
+
+  spinReels(hit, function(){
+    var n = S.members.length;
+    var r = calc(S.total, n, S.level, S.unit, S.mode, hit);
+    lastResult = {
+      names: S.members.slice(),
+      amounts: r.amounts,
+      hit: hit,
+      carrier: r.carrier,
+      total: S.total,
+      level: S.level,
+      mode: S.mode
+    };
+    showResult(lastResult);
+    S.history.unshift({
+      t: Date.now(), hitName: S.members[hit], total: S.total,
+      level: S.level, mode: S.mode, amount: r.amounts[hit]
+    });
+    S.history = S.history.slice(0, 50);
+    save();
+    renderHistory();
+    fanfare();
+    vibrate([0, 60, 40, 120]);
+    spinning = false;
+    $("slotCap").textContent = S.mode === "normal" ? "当たり！ 🎉" : "おごられ確定！ 🎉";
+    updateSpinState();
+    setTimeout(function(){
+      $("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }, 120);
+  });
+}
+
+/* ============ 描画：結果 ============ */
+function showResult(R){
+  var n = R.names.length;
+  var even = R.total / n;
+  var rows = R.names.map(function(nm, i){
+    var d = R.amounts[i] - even;
+    var cls = d > 0.5 ? "up" : (d < -0.5 ? "dn" : "");
+    var sign = d > 0 ? "+" : "";
+    return '<div class="row' + (i === R.hit ? " hit" : "") + '">' +
+      '<span class="nm">' + (i === R.hit ? (R.mode === "normal" ? "😱 " : "😇 ") : "") + esc(nm) + "</span>" +
+      '<span class="df ' + cls + '">' + (Math.abs(d) < 0.5 ? "±0" : sign + Math.round(d).toLocaleString("ja-JP")) + "</span>" +
+      '<span class="am">' + yen(R.amounts[i]) + "</span>" +
+    "</div>";
+  }).join("");
+
+  var sum = R.amounts.reduce(function(a, b){ return a + b; }, 0);
+  var carrierNote = (R.mode === "reverse" && R.carrier !== R.hit)
+    ? '<span>端数担当：' + esc(R.names[R.carrier]) + "</span>" : "<span></span>";
+
+  $("result").innerHTML =
+    '<div class="win">' +
+      '<div class="k">' + (R.mode === "normal" ? "本日の犠牲者" : "本日のラッキーパーソン") + "</div>" +
+      '<div class="n">' + esc(R.names[R.hit]) + "</div>" +
+      '<div class="a"><b>' + yen(R.amounts[R.hit]) + "</b> の支払い</div>" +
+    "</div>" +
+    '<div class="rows">' + rows + "</div>" +
+    '<div class="sum"><span>合計 ' + yen(sum) + " / " + n + "人</span>" + carrierNote + "</div>" +
+    '<div class="acts">' +
+      '<button id="btnCopy">結果をコピー</button>' +
+      '<button id="btnAgain" class="primary">もう一回</button>' +
+    "</div>";
+  $("result").hidden = false;
+
+  $("btnCopy").addEventListener("click", shareResult);
+  $("btnAgain").addEventListener("click", doSpin);
+}
+
+function resultText(R){
+  var lines = [];
+  lines.push("🎰 割り勘スロット の結果");
+  lines.push("合計 " + yen(R.total) + " / " + R.names.length + "人 / " + LEVELS[R.level].name);
+  lines.push("");
+  lines.push((R.mode === "normal" ? "😱 当たり: " : "😇 おごられ: ") + R.names[R.hit] + "  " + yen(R.amounts[R.hit]));
+  R.names.forEach(function(nm, i){
+    if(i !== R.hit) lines.push("・" + nm + "  " + yen(R.amounts[i]));
+  });
+  return lines.join("\n");
+}
+
+function shareResult(){
+  if(!lastResult) return;
+  var text = resultText(lastResult);
+  if(navigator.share){
+    navigator.share({text:text}).catch(function(){});
+    return;
+  }
+  var done = function(){ toast("結果をコピーしました"); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  }else{
+    fallbackCopy();
+  }
+  function fallbackCopy(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("コピーできませんでした"); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ============ 描画：履歴 ============ */
+function renderHistory(){
+  if(!S.history.length){ $("histCard").hidden = true; return; }
+  $("histCard").hidden = false;
+
+  var count = {};
+  S.history.forEach(function(h){ count[h.hitName] = (count[h.hitName] || 0) + 1; });
+  var ranked = Object.keys(count).sort(function(a, b){ return count[b] - count[a]; }).slice(0, 8);
+  $("rank").innerHTML = ranked.map(function(nm, i){
+    return '<span class="r">' + (i === 0 ? "👑 " : "") + esc(nm) + "<b>" + count[nm] + "回</b></span>";
+  }).join("");
+
+  $("hlist").innerHTML = S.history.slice(0, 15).map(function(h){
+    var d = new Date(h.t);
+    var when = (d.getMonth() + 1) + "/" + d.getDate() + " " +
+               ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    return '<div class="h"><span class="hd2">' + when + "</span>" +
+           '<span class="hn">' + esc(h.hitName) + "</span>" +
+           "<span>" + yen(h.amount) + " / 全体 " + yen(h.total) + "</span></div>";
+  }).join("");
+}
+
+/* ============ 入力ハンドラ ============ */
+function setTotal(v){
+  S.total = Math.max(0, Math.min(99999999, v | 0));
+  $("total").value = S.total ? S.total.toLocaleString("ja-JP") : "";
+  renderEvenHint();
+  updateSpinState();
+}
+function addMember(){
+  var inp = $("nameInput");
+  var name = inp.value.trim();
+  if(!name){ inp.focus(); return; }
+  if(S.members.length >= MAX_MEMBERS){ toast("メンバーは" + MAX_MEMBERS + "人までです"); return; }
+  if(S.members.indexOf(name) >= 0){ toast("同じ名前がすでにいます"); return; }
+  S.members.push(name);
+  inp.value = "";
+  inp.focus();
+  save();
+  renderMembers();
+}
+function setLevel(v){
+  S.level = v;
+  $("level").value = v;
+  $("levelName").textContent = LEVELS[v].name;
+  $("levelDesc").innerHTML = LEVELS[v].desc;
+  save();
+}
+function syncSeg(){
+  Array.prototype.forEach.call($("modeSeg").children, function(b){
+    b.classList.toggle("on", b.dataset.mode === S.mode);
+  });
+  Array.prototype.forEach.call($("unitSeg").children, function(b){
+    b.classList.toggle("on", +b.dataset.unit === S.unit);
+  });
+  $("modeDesc").textContent = S.mode === "normal"
+    ? "当たった人が多く払う（通常）"
+    : "当たった人が安くなる／タダになる";
+  $("swAvoid").classList.toggle("on", S.avoid);
+  $("swFx").classList.toggle("on", S.fx);
+}
+
+/* ============ 初期化 ============ */
+load();
+setLevel(S.level);
+syncSeg();
+renderMembers();
+renderHistory();
+
+$("total").addEventListener("input", function(){
+  var digits = this.value.replace(/[^0-9]/g, "");
+  setTotal(parseInt(digits || "0", 10));
+});
+$("total").addEventListener("keydown", function(e){
+  if(e.key === "Enter") this.blur();
+});
+document.querySelectorAll("[data-add]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var v = this.dataset.add;
+    setTotal(v === "clear" ? 0 : S.total + parseInt(v, 10));
+  });
+});
+$("addBtn").addEventListener("click", addMember);
+$("nameInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); addMember(); }
+});
+$("members").addEventListener("click", function(e){
+  var b = e.target.closest("[data-del]");
+  if(!b) return;
+  S.members.splice(+b.dataset.del, 1);
+  save();
+  renderMembers();
+});
+$("level").addEventListener("input", function(){ setLevel(+this.value); });
+$("modeSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-mode]"); if(!b) return;
+  S.mode = b.dataset.mode; save(); syncSeg();
+});
+$("unitSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-unit]"); if(!b) return;
+  S.unit = +b.dataset.unit; save(); syncSeg();
+});
+$("swAvoid").addEventListener("click", function(){ S.avoid = !S.avoid; save(); syncSeg(); });
+$("swFx").addEventListener("click", function(){ S.fx = !S.fx; save(); syncSeg(); if(S.fx) beep(660, .08, "triangle", .06); });
+$("spin").addEventListener("click", doSpin);
+$("clearHist").addEventListener("click", function(){
+  if(!confirm("これまでの記録を全部消しますか？")) return;
+  S.history = []; save(); renderHistory(); toast("記録を消しました");
+});
+
+/* SW_REGISTRATION_START */
+if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+/* SW_REGISTRATION_END */
+})();
+</script>
+</body>
+</html>
